@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ansible UI</title>
+  <link rel="icon" href="/static/crystal.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <svg class="facets" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path fill="#0c3b4a" d="M0 0h620L380 340 0 470z"/><path fill="#15677a" d="M620 0h420L820 300 380 340z"/>
+    <path fill="#0a2f40" d="M1040 0h560v260L1180 420 820 300z"/><path fill="#1c8791" d="M380 340l440-40-150 330z"/>
+    <path fill="#0b3443" d="M0 470l380-130 290 290-300 170L0 720z"/><path fill="#3c5f86" d="M820 300l360 120-190 300-320-90z"/>
+    <path fill="#7a4d6d" d="M1180 420l420-160v380l-300 130z"/><path fill="#0d4553" d="M990 720l190-300 120 350-160 230z"/>
+    <path fill="#082633" d="M0 720l370 80 60 200H0z"/><path fill="#155a68" d="M370 800l300-170 320 90 150 280H430z"/>
+    <path fill="#35304f" d="M1300 770l300-130v360h-460z"/>
+  </svg>
+
+  <div class="shell">
+    <aside class="glass side">
+      <div class="brand"><img src="/static/crystal.svg" alt="" width="30" height="30"><h1>Ansible UI</h1></div>
+      <nav aria-label="Sections">
+        <a href="#dashboard">Dashboard</a><a href="#hosts">Hosts</a><a href="#playbooks">Playbooks</a><a href="#jobs">Jobs</a>
+      </nav>
+      <p id="checked" class="soft small"></p>
+    </aside>
+
+    <main>
+      <p id="notice" class="glass notice" hidden></p>
+      <p id="error" class="glass notice bad" role="alert" hidden></p>
+
+      <section id="view-dashboard">
+        <h2>Dashboard</h2>
+        <dl class="tiles">
+          <div class="glass"><dt>Total hosts</dt><dd id="total">–</dd></div>
+          <div class="glass"><dt>Running</dt><dd id="running">–</dd></div>
+          <div class="glass"><dt>Stopped</dt><dd id="stopped">–</dd></div>
+          <div class="glass"><dt>Playbooks</dt><dd id="pbcount">–</dd></div>
+        </dl>
+        <h3>Recent jobs</h3>
+        <div id="recent" class="glass list"></div>
+      </section>
+      <section id="view-hosts" hidden><h2>Hosts</h2><div id="hosts" class="cards"></div></section>
+      <section id="view-playbooks" hidden><h2>Playbooks</h2><div id="playbooks" class="cards wide"></div></section>
+      <section id="view-jobs" hidden><h2>Jobs</h2><div id="jobs" class="glass list"></div></section>
+      <section id="view-job" hidden>
+        <a href="#jobs" class="back">Back to jobs</a>
+        <div class="jobhead"><h2 id="job-name"></h2><span id="job-status"></span></div>
+        <p id="job-meta" class="soft"></p>
+        <div id="job-results" class="cards"></div>
+        <pre id="job-log" class="glass log" tabindex="0" aria-label="Job output"></pre>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="run" class="glass" aria-labelledby="run-title">
+    <form method="dialog">
+      <h2 id="run-title"></h2>
+      <fieldset><legend>Run on these hosts</legend><div id="run-hosts"></div></fieldset>
+      <p id="run-error" class="badtext" role="alert" hidden></p>
+      <div class="buttons"><button type="button" id="run-cancel" class="plain">Cancel</button><button type="submit" id="run-go">Run playbook</button></div>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>

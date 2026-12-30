@@ -1,0 +1,21 @@
+---
+- name: Install Prometheus node exporter
+  hosts: role_web
+  become: true
+  tasks:
+    - name: Install node exporter
+      ansible.builtin.apt:
+        name: prometheus-node-exporter
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Start node exporter and enable it on boot
+      ansible.builtin.service:
+        name: prometheus-node-exporter
+        state: started
+        enabled: true
+
+    - name: Check that metrics answer on port 9100
+      ansible.builtin.uri:
+        url: http://localhost:9100/metrics

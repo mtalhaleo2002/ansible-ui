@@ -1,0 +1,31 @@
+# Secrets: kabhi GitHub par nahi
+.env
+*.env
+*.pem
+*.csv
+ansible-ui-control*
+ansible-ui-target*
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+!sample/sample.tfstate
+*.tfvars
+*.tfplan
+backend.hcl
+
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jobs aur logs
+data/
+*.log
+
+# Editor aur system
+.vscode/
+.idea/
+.DS_Store

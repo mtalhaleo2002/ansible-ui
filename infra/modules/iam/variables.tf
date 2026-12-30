@@ -1,0 +1,4 @@
+variable "name" { type = string }
+variable "state_bucket" { type = string }
+variable "state_key" { type = string }
+variable "tags" { type = map(string) }

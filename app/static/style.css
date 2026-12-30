@@ -1,0 +1,45 @@
+:root{color-scheme:dark;--ink:#f1fbfb;--soft:#b9d3d7;--edge:rgba(255,255,255,.22);--glass:rgba(9,37,48,.58);--ice:#9ff0ea;--good:#8df0b4;--warn:#ffd58a;--bad:#ffaaa5}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#082633;color:var(--ink);font:15px/1.5 Ubuntu,"Segoe UI",system-ui,sans-serif}
+.facets{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+/* Sheesha: peeche ke crystal dhundle dikhte hain, upar ka kinara roshni pakarta hai */
+.glass{background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 45%),var(--glass);border:1px solid var(--edge);border-top-color:rgba(255,255,255,.5);border-radius:14px;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 14px 34px rgba(2,16,24,.32)}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;max-width:1240px;margin:auto;padding:24px}
+.side{position:sticky;top:24px;height:calc(100vh - 48px);padding:20px 14px;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 22px}h1{font-size:18px;margin:0}
+nav{display:grid;gap:4px}nav a{padding:9px 12px;border-radius:9px;color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+nav a[aria-current]{color:var(--ink);background:rgba(159,240,234,.18);font-weight:500}
+#checked{margin:auto 12px 0}
+h2{font-size:26px;font-weight:500;margin:4px 0 20px;line-height:1.25}h3{font-size:17px;font-weight:500;margin:32px 0 12px}
+.soft{color:var(--soft)}.small{font-size:13px}.badtext{color:var(--bad)}
+.notice{margin:0 0 18px;padding:12px 16px;border-color:var(--warn)}.notice.bad{border-color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0}
+.tiles>div{padding:16px 20px}dt{color:var(--soft);font-size:14px}dd{margin:0;font-size:38px;font-weight:300;line-height:1.2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.cards.wide{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.card{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top strong{font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:14px}.facts dt{font-size:14px}.facts dd{font-size:14px;font-weight:400;line-height:1.5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{padding:1px 9px;border:1px solid var(--edge);border-radius:6px;font-size:13px;color:var(--soft)}
+.status{white-space:nowrap;font-size:14px}.good{color:var(--good)}.warn{color:var(--warn)}.off{color:var(--bad)}
+.card button{margin-top:auto;align-self:start}
+button{font:inherit;font-weight:500;padding:9px 18px;border:1px solid transparent;border-radius:9px;background:var(--ice);color:#06303a;cursor:pointer}
+button:hover{background:#c6f8f4}button:disabled{opacity:.45;cursor:not-allowed}
+button.plain{background:none;border-color:var(--edge);color:var(--ink)}button.plain:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.list{overflow:hidden}.empty{padding:20px;color:var(--soft);margin:0}
+.job{display:grid;grid-template-columns:120px minmax(0,1.5fr) minmax(0,1fr) auto;gap:16px;padding:13px 20px;color:inherit;text-decoration:none;border-top:1px solid rgba(255,255,255,.1)}
+.job:first-child{border-top:0}.job:hover{background:rgba(255,255,255,.06)}.job:focus-visible{outline-offset:-3px}.job span{overflow-wrap:anywhere}
+.back{color:var(--ice)}.jobhead{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-top:12px}.jobhead h2{margin-bottom:4px}
+#job-results{margin-bottom:16px}
+.log{margin:0;padding:18px 20px;max-height:62vh;overflow:auto;background:rgba(3,18,25,.86);font:13px/1.6 "Ubuntu Mono",ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.log b{color:var(--ice);font-weight:600}
+dialog{color:var(--ink);width:min(460px,calc(100vw - 32px));padding:24px}dialog::backdrop{background:rgba(3,18,25,.6)}
+dialog.glass{background:#0e3b49}dialog h2{font-size:21px;margin:0 0 16px}
+fieldset{border:0;padding:0;margin:0}legend{color:var(--soft);padding:0 0 8px}
+.pick{display:flex;gap:12px;align-items:center;padding:11px 14px;border:1px solid var(--edge);border-radius:9px;margin-bottom:8px;cursor:pointer}
+.pick:has(:checked){border-color:var(--ice);background:rgba(159,240,234,.12)}.pick:has(:disabled){opacity:.6;cursor:not-allowed}
+.pick input{width:17px;height:17px;accent-color:var(--ice)}.pick .status{margin-left:auto}
+.buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+@media(max-width:800px){.shell{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px}.side{position:static;height:auto;padding:14px}.brand{padding-bottom:10px}nav{grid-template-columns:repeat(4,auto);justify-content:start}nav a{padding:7px 9px;font-size:14px}#checked{margin:8px 9px 0}.tiles{grid-template-columns:1fr 1fr}.job{grid-template-columns:1fr auto;gap:4px 12px}}
+@media(prefers-reduced-transparency:reduce){.glass{background:#0e3b49;backdrop-filter:none;-webkit-backdrop-filter:none}}
